@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182533-BE36-FibonacciFixedPointBasinsHaveDifferentUpperDensities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$. For a positive integer $n$, let $z(n)=\\min\\{j\\ge 1:n\\mid F_j\\}$ be its Fibonacci order of appearance. Write $z^k$ for the $k$-fold iterate, with $z^0(n)=n$.\n\nFor a fixed point $x$ of $z$, define its basin and its upper density by\n$$\n\\Omega_x=\\{n\\in\\mathbb{Z}_{>0}:\\exists k\\ge 0,\\ z^k(n)=x\\}.\n$$\n\n$$\n\\sigma(x)=\\limsup_{N\\to\\infty}\\frac{|\\Omega_x\\cap\\{1,\\ldots,N\\}|}{N}.\n$$\nDo there exist two distinct positive fixed points $x,y$ of $z$ with $\\sigma(x)\\ne\\sigma(y)$? The paper also asks whether some types of fixed points occur more frequently. Its classification gives the two families $5^d$ and $12\\cdot 5^d$ for integers $d\\ge 0$. The displayed density compares the basins of individual fixed points, which may lie in the same family or in different families.",
+          "title": "Do fixed-point basins of the Fibonacci order of appearance map have different upper densities?",
+          "value": "The question asks whether the choice of terminal fixed point affects the upper asymptotic frequency of its starting values."
+        },
+        "zh": {
+          "statement": "令 $F_0=0$、$F_1=1$，并对 $j\\ge 0$ 令 $F_{j+2}=F_{j+1}+F_j$。对正整数 $n$，令 $z(n)=\\min\\{j\\ge 1:n\\mid F_j\\}$ 为其斐波那契出现秩。记 $z^k$ 为 $z$ 的第 $k$ 次迭代，其中 $z^0(n)=n$。\n\n对 $z$ 的固定点 $x$，定义其轨道盆及上密度\n$$\n\\Omega_x=\\{n\\in\\mathbb{Z}_{>0}:\\exists k\\ge 0,\\ z^k(n)=x\\}.\n$$\n\n$$\n\\sigma(x)=\\limsup_{N\\to\\infty}\\frac{|\\Omega_x\\cap\\{1,\\ldots,N\\}|}{N}.\n$$\n是否存在两个相异的正整数固定点 $x,y$，使得 $\\sigma(x)\\ne\\sigma(y)$？原文还问某些类型的固定点是否更常出现。依原文的分类，固定点有 $5^d$ 和 $12\\cdot 5^d$ 两族，其中 $d$ 为非负整数。上式比较单个固定点的轨道盆，所取两点可以同族，也可以分属两族。",
+          "title": "斐波那契出现秩映射的固定点轨道盆能有不同的上密度吗？",
+          "value": "这道题检验终点固定点的选择是否影响其轨道起点的上渐近频率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Molly Fitzgibbons",
+          "Mohammad Javaheri",
+          "Steven J. Miller",
+          "Amanda Verga"
+        ],
+        "locator": "Section 1, Introduction, the unnumbered question following the paragraph opening “It is also interesting to learn about the frequency of a fixed point appearing in a z-orbit” and its upper-density display, immediately before the question on bounds for the least element.",
+        "path": "README.md",
+        "prior_credit": "The authors pose the question in Section 1, recall the classification of fixed points, and give the two singleton basins there. Theorem 3.3 supplies infinitely many starts for each of the other fixed points. Theorem 4.3 proves that every orbit reaches a fixed point.",
+        "revision": "e23dabd0c8e9535ca3be6323cf342f8fc53a870e",
+        "sha256": "43bb8b003b8831254c88bbff1d2bc30e9905138bde986843129f4b83489fd8a5"
+      },
+      "state": "preparing",
+      "target_digest": "eb841db2fc9bcb1a44cf43c4ea32fbfef69229a5c0ffaf8a436f0ff3987a9bc4"
+    }
+  }
 }
