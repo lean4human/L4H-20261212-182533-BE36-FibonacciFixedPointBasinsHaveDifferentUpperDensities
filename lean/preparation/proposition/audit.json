@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict lower bound on the index excludes the zero Fibonacci term from the minimum. At modulus one the least permitted index is one.",
+      "clause": "appearance-rank",
+      "conclusion": "The local function returns the least positive index whose Fibonacci term is divisible by the input modulus, as in the paper's first definition.",
+      "definitions": "The standard natural Fibonacci sequence has initial values zero and one and the stated recursion. Taking the natural infimum of the admissible set gives its least member.",
+      "dependencies": "The definition uses the natural Fibonacci sequence and the infimum on natural numbers from Mathlib. Existence of an allowed index follows from the periodicity described in the introduction.",
+      "hypotheses": "Basin starts and candidate fixed points have explicit positivity guards. A nonempty set of positive indices yields a positive rank, so positive starts keep the orbit in the paper's domain.",
+      "nonvacuity": "The source explains that the positive Pisano period returns the Fibonacci sequence to zero modulo each positive modulus, supplying a permissible index.",
+      "quantifiers": "For each positive modulus encountered by the target, the infimum ranges over every natural Fibonacci index subject to the explicit strict positivity condition.",
+      "scope_and_credit": "The introductory Fibonacci recurrence and the first definition of Fitzgibbons, Javaheri, Miller, and Verga determine the local appearance rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive fixed point starts in its own basin at iteration zero. Starting value zero is excluded, and iteration counts have no finite upper bound.",
+      "clause": "iterate-and-basin",
+      "conclusion": "A start belongs to the indicated basin exactly when its orbit reaches that terminal point at some finite iteration.",
+      "definitions": "The function iterate of natural order is repeated composition, with order zero acting as the identity. The basin is the set of starts satisfying that reachability condition.",
+      "dependencies": "This correspondence uses Mathlib's natural iterate and set membership semantics. Positivity of the rank keeps the iterates of a positive start in the original domain.",
+      "hypotheses": "The basin limits its starting value to positive integers. The final existential in the target restricts its two basin parameters to positive points fixed by the rank map.",
+      "nonvacuity": "Each admissible fixed point is in its own basin. For the points one and five the paper gives singleton basins, which remain legitimate sets for the density comparison.",
+      "quantifiers": "For a given fixed point, the basin ranges over any positive start for which there exists a natural iteration count that reaches the specified point.",
+      "scope_and_credit": "The authors define orbits and fixed points in the second definition, then define the sets of starts reaching each specified fixed point in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero the formal closed interval is empty, and this finite initial value has no effect on the limit superior. A singleton basin has upper density zero.",
+      "clause": "upper-density",
+      "conclusion": "The limit superior of these real proportions is the upper density of the individual basin defined in the source.",
+      "definitions": "The filtered closed interval counts precisely the members of the basin in the initial interval. The count and denominator are both interpreted as real numbers before the quotient is taken.",
+      "dependencies": "The expression uses Mathlib's finite closed interval, filter, natural cardinality, real coercions, and filter limit superior at infinity.",
+      "hypotheses": "The source density uses a positive cutoff. The formal cutoff is a natural number, and the filter at infinity is eventually on positive cutoffs, as required for the quotient.",
+      "nonvacuity": "At every positive cutoff the count is bounded by the cutoff. The proportions lie between zero and one, so the real limit superior describes a bounded frequency.",
+      "quantifiers": "For each specified basin the target takes a limit superior over all natural cutoffs tending to infinity, with each count ranging over the finite interval from one through that cutoff.",
+      "scope_and_credit": "The upper density is the display immediately before the unnumbered frequency question in the introduction of the four authors' journal article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The points one and five have equal upper density zero and are allowed in the comparison. Their equality gives one instance, whereas refuting the existential requires ruling out every eligible pair.",
+      "clause": "distinct-positive-fixed-points",
+      "conclusion": "The proposition is the affirmative answer that some pair has unequal upper densities. Because the real numbers are ordered and the witnesses are interchangeable, this is equivalent to one fixed point having greater upper density than another.",
+      "definitions": "Being fixed means that applying the rank map returns the same value. The two densities in the conclusion are the upper densities of the corresponding individual basins.",
+      "dependencies": "The final clause uses the local rank, basin and upper density definitions. The source classification explains the range of fixed points and adds no hypotheses to the target.",
+      "hypotheses": "Eligibility consists of positivity, the two fixed point equations, and distinctness. The comparison may use any positive fixed points, including two from the same family.",
+      "nonvacuity": "The source classification supplies distinct positive fixed points including one, five, and twelve. Equality of all basin upper densities would settle the existential in the negative.",
+      "quantifiers": "The target existentially quantifies two natural numbers, requires each to be positive and fixed by the same map, and explicitly requires distinctness.",
+      "scope_and_credit": "Fitzgibbons, Javaheri, Miller, and Verga ask the individual comparison in the introduction. Their parenthetical type question appears in the manuscript as context, with the grouping operation left unspecified by the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfacd5f66bb134c2a4b324b815ca30df788a47eb5277e4726efe78e23cfdf709",
+  "repository": "lean4human/L4H-20261212-182533-BE36-FibonacciFixedPointBasinsHaveDifferentUpperDensities",
+  "reviewer_operation": "site-review-vpnUI-wvMXQOyq1gLokWQLe2OHG8rR0JMcxXDM2seoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source question is the introduction's unnumbered comparison immediately following the display of the upper density of an individual fixed point basin. The frozen clauses cover the Fibonacci rank, nonnegative iteration and positive basin starts, the real limit superior of normalized counts, and the existential comparison of two distinct positive fixed points. The two singleton basins are admissible and provide boundary evidence without adding premises. The manuscript retains the source's parenthetical mention of fixed point types, and the formal target answers the part specified by the displayed pointwise definition.",
+  "source_digest": "43bb8b003b8831254c88bbff1d2bc30e9905138bde986843129f4b83489fd8a5",
+  "target_id": "proposition"
+}

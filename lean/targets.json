@@ -24,6 +24,30 @@
           "value": "这道题检验终点固定点的选择是否影响其轨道起点的上渐近频率。"
         }
       },
+      "review": {
+        "boundary_cases": "One and five are admissible fixed points with singleton basins and upper density zero. A starting fixed point reaches itself in zero steps. The cutoff zero in the formal sequence is outside the eventual range and does not affect the limit superior.",
+        "correspondence": {
+          "conclusion": "The target asks whether some pair of such fixed points has unequal individual basin upper densities. Either strict ordering suffices, since the two witnesses can be interchanged.",
+          "correspondence": "The Fibonacci recurrence is represented by the standard natural Fibonacci sequence. The natural infimum gives the least positive index, the iterates give reachability, and the real limit superior of filtered interval counts gives the upper density used in the question.",
+          "definitions": "The map returns the least positive index whose Fibonacci number is divisible by the starting modulus. A basin collects positive starts reaching its fixed point in finitely many iterations. Its upper density is the limit superior of real proportions in initial intervals.",
+          "hypotheses": "The starting moduli are positive integers. The two candidates must be distinct positive fixed points of the same map. Iteration counts are nonnegative and include zero.",
+          "reviewer": "site-review-vpnUI-wvMXQOyq1gLokWQLe2OHG8rR0JMcxXDM2seoM",
+          "scope": "The formalized question is the individual fixed point comparison following the paper's upper density definition. The manuscript also records the parenthetical type question and the two families recalled by the authors. A comparison of types would require a choice of how to aggregate their basins.",
+          "source_statement": "The introduction of the journal version defines the upper density of the basin of a fixed point and immediately asks whether some fixed points are more likely to appear in an orbit."
+        },
+        "dependencies": "The frozen target uses Mathlib for natural Fibonacci numbers, function iteration, finite intervals, real division, and the filter limit superior. The source's Pisano periodicity ensures that the positive index set is inhabited for each positive modulus.",
+        "domains": "Explicit positivity identifies the paper's moduli, basin starts, and fixed points among the natural numbers. Natural iteration counts include zero. The limit superior takes real values and ranges over natural cutoffs tending to infinity.",
+        "evidence": {
+          "audit_sha256": "eb0bec59bcff1eeddd5082b798036e44c09d68c1d9619a848cb60858005d4c83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfacd5f66bb134c2a4b324b815ca30df788a47eb5277e4726efe78e23cfdf709"
+        },
+        "nonvacuity": "The source lists several distinct positive fixed points, including one, five, and twelve. Each is a member of its own basin, so the pairwise upper density question is substantive even when an individual basin has upper density zero.",
+        "preparer": "site-publication-e23dabd0c8e9535ca3be6323cf342f8fc53a870e",
+        "reviewer": "site-review-vpnUI-wvMXQOyq1gLokWQLe2OHG8rR0JMcxXDM2seoM",
+        "source_sha256": "43bb8b003b8831254c88bbff1d2bc30e9905138bde986843129f4b83489fd8a5",
+        "target_digest": "eb841db2fc9bcb1a44cf43c4ea32fbfef69229a5c0ffaf8a436f0ff3987a9bc4"
+      },
       "source": {
         "authors": [
           "Molly Fitzgibbons",
@@ -37,7 +61,7 @@
         "revision": "e23dabd0c8e9535ca3be6323cf342f8fc53a870e",
         "sha256": "43bb8b003b8831254c88bbff1d2bc30e9905138bde986843129f4b83489fd8a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb841db2fc9bcb1a44cf43c4ea32fbfef69229a5c0ffaf8a436f0ff3987a9bc4"
     }
   }
